@@ -1,0 +1,25 @@
+{
+  "name": "nodejs-author-book-management-system",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node app.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tonykkn4321/nodeJS-author-book-management-system.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/tonykkn4321/nodeJS-author-book-management-system/issues"
+  },
+  "homepage": "https://github.com/tonykkn4321/nodeJS-author-book-management-system#readme",
+  "dependencies": {
+    "sequelize": "^6.37.7",
+    "sqlite3": "^5.1.7"
+  }
+}

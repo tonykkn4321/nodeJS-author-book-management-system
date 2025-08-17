@@ -1,0 +1,33 @@
+const { DataTypes } = require('sequelize');
+const sequelize = require('../config');
+const Book = require('./books');
+
+const Author = sequelize.define('Author', {
+  id: {
+    type: DataTypes.INTEGER,
+    autoIncrement: true,
+    primaryKey: true
+  },
+  first_name: {
+    type: DataTypes.STRING,
+    allowNull: false,
+    validate: {
+      notEmpty: { msg: 'First name cannot be empty' }
+    }
+  },
+  last_name: {
+    type: DataTypes.STRING,
+    allowNull: false,
+    validate: {
+      notEmpty: { msg: 'Last name cannot be empty' }
+    }
+  }
+}, {
+  tableName: 'authors',
+  timestamps: false
+});
+
+Author.hasMany(Book, { foreignKey: 'author_id', onDelete: 'CASCADE', onUpdate: 'CASCADE' });
+Book.belongsTo(Author, { foreignKey: 'author_id' });
+
+module.exports = Author;
