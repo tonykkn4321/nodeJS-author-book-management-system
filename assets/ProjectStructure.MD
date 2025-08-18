@@ -9,9 +9,13 @@ nodeJS-author-book-management-system/
 
 #   Initilize the project and Install dependencies:
 npm init -y
-npm install sequelize sqlite3
+npm install sequelize sqlite3 dotenv morgan
+npm install --save-dev nodemon
+npm install mysql2
+npm install pg pg-hstore  (for Postgret)
 
 #   Add a Start Script
 "scripts": {
-  "start": "node app.js"
+  "start": "node app.js",
+  "dev": "nodemon app.js"
 }

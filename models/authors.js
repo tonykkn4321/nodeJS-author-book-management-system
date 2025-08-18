@@ -1,5 +1,5 @@
 const { DataTypes } = require('sequelize');
-const sequelize = require('../config');
+const sequelize = require('../lib/db');
 const Book = require('./books');
 
 const Author = sequelize.define('Author', {

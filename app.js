@@ -1,15 +1,26 @@
 const http = require('http');
 const url = require('url');
 const qs = require('querystring');
-const sequelize = require('./config');
+const sequelize = require('./lib/db'); // ✅ Environment-aware Sequelize instance
 const Author = require('./models/authors');
 const Book = require('./models/books');
 
-// Define associations
+// === Define associations ===
 Author.hasMany(Book, { foreignKey: 'author_id', onDelete: 'CASCADE', onUpdate: 'CASCADE' });
 Book.belongsTo(Author, { foreignKey: 'author_id', onDelete: 'CASCADE', onUpdate: 'CASCADE' });
 
-sequelize.sync();
+// === Sync models ===
+(async () => {
+  try {
+    await sequelize.authenticate();
+    console.log('✅ Database connected');
+
+    await sequelize.sync({ alter: true });  // Auto-create the authors and books tables
+    console.log('✅ Models synced');
+  } catch (err) {
+    console.error('❌ Database error:', err);
+  }
+})();
 
 const server = http.createServer((req, res) => {
   let { pathname } = url.parse(req.url, true);
@@ -234,6 +245,7 @@ function respondWithValidationError(res, err) {
 }
 
 // === Start Server ===
-server.listen(3000, () => {
-  console.log('Server running at http://localhost:3000');
+const PORT = process.env.PORT || 3000;
+server.listen(PORT, () => {
+  console.log(`🚀 Server running at http://localhost:${PORT}`);
 });
